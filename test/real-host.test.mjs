@@ -20,7 +20,9 @@ async function tryImport(pkg) {
   try { return await import('file:///' + HOST_ROOT + '/' + pkg + '/lib/index.js') } catch { return null }
 }
 
-const sessionMod = await tryImport('dsh-session')
+// appendPluginRecord 在 DSH 0.2.3-alpha.3 起迁到 @deepseek-ai/dsh-session-store；
+// 旧版仍在 dsh-session，两者都试以兼容升级前后的宿主。
+const sessionMod = (await tryImport('dsh-session-store')) || (await tryImport('dsh-session'))
 const projectionMod = await tryImport('dsh-session-projection')
 const style = await import('../lib/style.js')
 const plugin = await import('../lib/index.js')
